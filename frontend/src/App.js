@@ -446,6 +446,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import ForgotPassword from "./pages/auth/ForgotPassword";
+import OAuthCallback from "./pages/auth/OAuthCallback";
 
 import Home from "./pages/Home";
 import Chat from "./pages/chat/Chat";
@@ -513,6 +514,7 @@ const routeConfigs = [
   { path: "/login", component: Login, isPublic: true },
   { path: "/register", component: Register, isPublic: true },
   { path: "/forgot-password", component: ForgotPassword, isPublic: true },
+  { path: "/auth/callback", component: OAuthCallback, isPublic: true },
 
   // Protected User Routes - Chat
   { path: "/chat", component: Chat, layout: UserLayout },

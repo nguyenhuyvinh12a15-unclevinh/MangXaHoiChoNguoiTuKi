@@ -228,6 +228,30 @@ const Login = () => {
                     )}
                   </button>
                 </div>
+                {/* OAuth Buttons */}
+                <div className="mb-3">
+                  <div className="d-flex gap-2">
+                    <button
+                      type="button"
+                      className="btn btn-outline-danger flex-fill"
+                      onClick={() => window.location.href = "/api/auth/google"}
+                      disabled={loading}
+                    >
+                      <i className="ri-google-line me-2"></i>
+                      Google
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-outline-primary flex-fill"
+                      onClick={() => window.location.href = "/api/auth/facebook"}
+                      disabled={loading}
+                    >
+                      <i className="ri-facebook-box-line me-2"></i>
+                      Facebook
+                    </button>
+                  </div>
+                </div>
+
                 <div className="sign-info">
                   <span className="dark-color d-inline-block line-height-2">
                     Bạn chưa có tài khoản?
@@ -235,23 +259,6 @@ const Login = () => {
                       Đăng ký
                     </Link>
                   </span>
-                  <ul className="iq-social-media">
-                    <li>
-                      <a href="#">
-                        <i className="ri-facebook-box-line"></i>
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#">
-                        <i className="ri-twitter-line"></i>
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#">
-                        <i className="ri-instagram-line"></i>
-                      </a>
-                    </li>
-                  </ul>
                 </div>
               </form>
             </div>

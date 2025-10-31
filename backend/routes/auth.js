@@ -316,6 +316,7 @@ const express = require("express");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const mailService = require("../services/mailService");
+const passport = require("../config/passport");
 const router = express.Router();
 
 // Tạo token JWT với (userId) và thời gian hết hạn
@@ -617,5 +618,51 @@ router.post("/logout", authMiddleware, async (req, res) => {
     });
   }
 });
+
+// ==================== OAuth Routes ====================
+
+// Google OAuth - Initiate login
+router.get(
+  "/google",
+  passport.authenticate("google", {
+    scope: ["profile", "email"],
+  })
+);
+
+// Google OAuth - Callback
+router.get(
+  "/google/callback",
+  passport.authenticate("google", { session: false }),
+  (req, res) => {
+    // Tạo JWT token
+    const token = generateToken(req.user._id);
+    
+    // Redirect về frontend với token
+    const frontendURL = process.env.FRONTEND_URL || "http://localhost:3000";
+    res.redirect(`${frontendURL}/auth/callback?token=${token}&provider=google`);
+  }
+);
+
+// Facebook OAuth - Initiate login
+router.get(
+  "/facebook",
+  passport.authenticate("facebook", {
+    scope: ["email", "public_profile"],
+  })
+);
+
+// Facebook OAuth - Callback
+router.get(
+  "/facebook/callback",
+  passport.authenticate("facebook", { session: false }),
+  (req, res) => {
+    // Tạo JWT token
+    const token = generateToken(req.user._id);
+    
+    // Redirect về frontend với token
+    const frontendURL = process.env.FRONTEND_URL || "http://localhost:3000";
+    res.redirect(`${frontendURL}/auth/callback?token=${token}&provider=facebook`);
+  }
+);
 
 module.exports = router;

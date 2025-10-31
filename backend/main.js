@@ -9,6 +9,7 @@ const express = require("express");
 const cors = require("cors");
 const http = require("http");
 const path = require("path");
+const passport = require("./config/passport");
 
 // Config
 const config = require("./config");
@@ -23,6 +24,7 @@ const server = http.createServer(app);
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(passport.initialize());
 
 // Static files (cho file uploads) - BAO GỒM CẢ THƯ MỤC CON
 app.use("/api/uploads", express.static(path.join(__dirname, "uploads")));

@@ -220,6 +220,23 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Hàm set user từ token (cho OAuth)
+  const setUserFromToken = async (newToken) => {
+    try {
+      setToken(newToken);
+      api.defaults.headers.common["Authorization"] = `Bearer ${newToken}`;
+
+      const response = await api.get("/api/users/me");
+      
+      if (response.data && response.data.data && response.data.data.user) {
+        setUser(response.data.data.user);
+      }
+    } catch (error) {
+      console.error("Set user from token error:", error);
+      throw error;
+    }
+  };
+
   // Giá trị cung cấp cho các component con sử dụng context
   const value = {
     user,
@@ -232,6 +249,7 @@ export const AuthProvider = ({ children }) => {
     loadUserChats,
     resetPassword,
     forgotPassword,
+    setUserFromToken,
   };
 
   return (

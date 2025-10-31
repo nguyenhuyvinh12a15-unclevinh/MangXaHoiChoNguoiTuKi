@@ -5,19 +5,41 @@ const userSchema = new mongoose.Schema(
   {
     username: {
       type: String,
-      required: true,
+      required: function () {
+        return !this.isOAuthUser;
+      },
       unique: true,
+      sparse: true,
       trim: true,
     },
     email: {
       type: String,
-      required: true,
+      required: function () {
+        return !this.isOAuthUser;
+      },
       unique: true,
+      sparse: true,
       trim: true,
     },
     password: {
       type: String,
-      required: true,
+      required: function () {
+        return !this.isOAuthUser;
+      },
+    },
+    // OAuth fields
+    isOAuthUser: {
+      type: Boolean,
+      default: false,
+    },
+    oauthProvider: {
+      type: String,
+      enum: ["google", "facebook"],
+      default: null,
+    },
+    oauthId: {
+      type: String,
+      default: null,
     },
     fullName: {
       type: String,
@@ -60,6 +82,7 @@ const userSchema = new mongoose.Schema(
 // Hash password trước khi lưu
 userSchema.pre("save", async function (next) {
   if (!this.isModified("password")) return next();
+  if (!this.password) return next(); // Skip nếu không có password (OAuth users)
   this.password = await bcrypt.hash(this.password, 12);
   next();
 });
